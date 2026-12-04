@@ -23,7 +23,7 @@ import {
   type UIMessage,
   type UIMessageChunk,
 } from "ai";
-import { getMessageText } from "./get-message-text";
+import { getMessageText } from "@/shared/chat/get-message-text";
 
 export type MockChatTransportOptions = {
   /** Pause between streamed words, in milliseconds. Tests set it to 0 to run instantly. */

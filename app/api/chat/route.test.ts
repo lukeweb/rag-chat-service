@@ -13,7 +13,9 @@ import { POST } from "./route";
 
 describe("POST /api/chat", () => {
   it("answers 501 Not Implemented with a JSON error while the backend isn't built", async () => {
-    const response = await POST();
+    const response = await POST(
+      new Request("http://localhost/api/chat", { method: "POST", body: "{}" }),
+    );
 
     expect(response.status).toBe(501);
     expect(response.headers.get("content-type")).toContain("application/json");

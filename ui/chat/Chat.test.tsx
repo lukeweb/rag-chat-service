@@ -9,7 +9,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ChatTransport, UIMessage } from "ai";
-import { MockChatTransport } from "@/lib/chat/mock-transport";
+import { MockChatTransport } from "@/ui/chat/mock-transport";
 import { Chat } from "./Chat";
 
 async function sendQuestion(text: string) {

@@ -4,7 +4,7 @@
  * A Server Component that just places the chat window on the page. All the interactive work
  * happens inside <Chat />, which is a Client Component.
  */
-import { Chat } from "@/components/chat/Chat";
+import { Chat } from "@/ui/chat/Chat";
 
 export default function Home() {
   return (

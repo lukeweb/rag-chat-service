@@ -9,7 +9,7 @@
  * state and doesn't talk to the server, which makes it easy to understand and test.
  */
 import type { UIMessage } from "ai";
-import { getMessageText } from "@/lib/chat/get-message-text";
+import { getMessageText } from "@/shared/chat/get-message-text";
 import { Markdown } from "./Markdown";
 
 // Props = the inputs of a component, like function parameters. A type describes what's allowed.

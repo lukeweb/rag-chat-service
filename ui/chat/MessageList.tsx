@@ -14,7 +14,7 @@
 
 import { useEffect, useRef } from "react";
 import type { ChatStatus, UIMessage } from "ai";
-import { getMessageText } from "@/lib/chat/get-message-text";
+import { getMessageText } from "@/shared/chat/get-message-text";
 import { AssistantAvatar, MessageBubble } from "./MessageBubble";
 
 type MessageListProps = {

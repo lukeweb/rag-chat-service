@@ -22,7 +22,7 @@
 import { useState } from "react";
 import { useChat } from "@ai-sdk/react";
 import type { ChatTransport, UIMessage } from "ai";
-import { MockChatTransport } from "@/lib/chat/mock-transport";
+import { MockChatTransport } from "@/ui/chat/mock-transport";
 import { ChatInput } from "./ChatInput";
 import { MessageList } from "./MessageList";
 
