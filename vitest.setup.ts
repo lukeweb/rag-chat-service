@@ -11,7 +11,11 @@ import { cleanup } from "@testing-library/react";
 // jsdom doesn't do layout, so it doesn't implement scrolling. Replace `scrollIntoView` (used by
 // MessageList to follow new messages) with a mock function: it does nothing, but tests can check
 // that it was called.
-Element.prototype.scrollIntoView = vi.fn();
+// Server tests (e.g. Route Handlers, marked `// @vitest-environment node`) run without a page, so
+// there is no `Element` there: only add the mock when a page exists.
+if (typeof Element !== "undefined") {
+  Element.prototype.scrollIntoView = vi.fn();
+}
 
 // After each test, remove whatever that test rendered, so every test starts with an empty page.
 afterEach(() => {
