@@ -10,6 +10,9 @@ const SERVER_PACKAGES = {
     "pino",
     "pino-*", // logger
     "@next/env", // reads .env files (secrets)
+    "dotenv",
+    "dotenv/*", // reads .env files (secrets)
+    "envalid", // checks the backend's environment variables
     "@ai-sdk/openai-compatible", // LLM provider: needs the API key
   ],
   message: "This is a backend package: use it only in server/ (the UI reaches the backend over HTTP).",
