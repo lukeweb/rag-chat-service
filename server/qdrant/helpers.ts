@@ -80,7 +80,7 @@ export function buildFilter(
 ): Schemas["Filter"] | undefined {
   const must: Schemas["FieldCondition"][] = [];
 
-  // `document_id` exists only once the ingester stores it (see ChunkPayload); until then this matches nothing.
+  // The ingester stores `document_id` on every chunk (see ChunkPayload).
   if (filter.documentId !== undefined) must.push(matchValue("document_id", filter.documentId));
   if (filter.chunkId !== undefined) must.push(matchValue("chunk_id", filter.chunkId));
   if (filter.sectionTitle !== undefined) must.push(matchValue("section_title", filter.sectionTitle));

@@ -17,10 +17,12 @@ Current state:
 - **Qdrant search client:** `server/qdrant/` (`client.ts`, `helpers.ts`, `types.ts`), not called anywhere yet.
   - The collection is created by deployment (`qdrant-init`), never by this app. It holds one unnamed dense
     vector per chunk (384 numbers, cosine, `intfloat/multilingual-e5-small`) and the chunk data as payload
-    (`title`, `page_start`, `page_end`, `section_title`, `section_path`, `chunk_index`, `chunk_id`, `text`;
-    empty values are left out).
-  - `document_id` is **not stored yet**: the Go ingester has to add it to the payload. Until then the client's
-    `documentId` filter matches nothing. Don't rely on it before the ingester change.
+    (`document_id`, `title`, `page_start`, `page_end`, `section_title`, `section_path`, `chunk_index`,
+    `chunk_id`, `text`; empty values are left out).
+  - `document_id` is the Go ingester's UUIDv5 of the upload filename (`"document/" + basename`, OID namespace),
+    the same on every chunk of a document and stable when the same filename is uploaded again. `section_path`
+    is an array of strings (headings, top first). There is no payload index on `document_id` yet: filters work,
+    just slower on large collections.
   - Client methods take ready data: the caller embeds the query with the same model and the `"query: "` prefix.
     Each method checks its input, sends one query and returns the hits; conversions live in `helpers.ts`.
   - `semanticSearch` and `keywordFilteredSearch` work today. Keyword filtering needs the full-text index:

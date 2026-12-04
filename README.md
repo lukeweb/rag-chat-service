@@ -77,8 +77,8 @@ missing or invalid variable by name.
 
 `server/qdrant/client.ts` searches the Qdrant collection that the separate ingesting app fills. Today it
 supports semantic search (also across languages), filters on chunk data (document, section, pages, chunk) and
-keyword filtering on the chunk text. Filtering by document needs the ingesting app to store `document_id`
-in the payload first; it doesn't yet. Hybrid search with keyword ranking is written, but needs sparse vectors in
+keyword filtering on the chunk text. The document filter uses the `document_id` the ingesting app stores on
+every chunk (a UUID made from the uploaded file's name). Hybrid search with keyword ranking is written, but needs sparse vectors in
 the collection first (step 2). The client isn't connected to the chat endpoint yet.
 
 ### Why is there no `src/` folder?

@@ -20,10 +20,10 @@ describe("buildFilter", () => {
 
   it("turns every id/title/index field into an exact-match condition, all required (must)", () => {
     expect(
-      buildFilter({ documentId: "doc-1", chunkId: "c-7", sectionTitle: "Intro", chunkIndex: 0 }),
+      buildFilter({ documentId: "74f953eb-0a2a-5d09-9ce5-4f0e9c7ca1f3", chunkId: "c-7", sectionTitle: "Intro", chunkIndex: 0 }),
     ).toEqual({
       must: [
-        { key: "document_id", match: { value: "doc-1" } },
+        { key: "document_id", match: { value: "74f953eb-0a2a-5d09-9ce5-4f0e9c7ca1f3" } },
         { key: "chunk_id", match: { value: "c-7" } },
         { key: "section_title", match: { value: "Intro" } },
         { key: "chunk_index", match: { value: 0 } },
@@ -65,9 +65,9 @@ describe("buildFilter", () => {
   });
 
   it("combines payload filters and keywords in one must list", () => {
-    expect(buildFilter({ documentId: "doc-1" }, { text: "rag" })).toEqual({
+    expect(buildFilter({ documentId: "74f953eb-0a2a-5d09-9ce5-4f0e9c7ca1f3" }, { text: "rag" })).toEqual({
       must: [
-        { key: "document_id", match: { value: "doc-1" } },
+        { key: "document_id", match: { value: "74f953eb-0a2a-5d09-9ce5-4f0e9c7ca1f3" } },
         { key: "text", match: { text: "rag" } },
       ],
     });

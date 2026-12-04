@@ -44,8 +44,9 @@ export type ChunkPayload = {
   /** Title of the source document. */
   title?: string;
   /**
-   * Id of the source document. NOT stored yet: the ingesting app (Go `processChunk`) must add it to the
-   * payload. Until then no point has it, and a `documentId` filter matches nothing.
+   * Id of the source document, the same on every chunk of that document. The ingesting app makes it as
+   * a UUIDv5 of the uploaded file's name (e.g. `notes.pdf` → `74f953eb-0a2a-5d09-9ce5-4f0e9c7ca1f3`), so
+   * uploading a file with the same name again keeps the same id. Its `POST /upload` returns it as `document_id`.
    */
   document_id?: string;
   /** Id of the chunk within its document. */
@@ -57,8 +58,8 @@ export type ChunkPayload = {
   page_end?: number;
   /** Heading of the section the chunk is in. */
   section_title?: string;
-  /** Path of headings down to that section. Its exact shape isn't known yet, so it's passed on as-is. */
-  section_path?: unknown;
+  /** Headings from the top down to the chunk's section, e.g. `["Chapter 1", "Introduction"]`. */
+  section_path?: string[];
   /** The chunk's full text. */
   text?: string;
   /** Any other field the ingester adds later is kept as-is. */
@@ -70,7 +71,7 @@ export type ChunkPayload = {
  * (The client turns this into Qdrant's own filter format with `buildFilter` in helpers.ts.)
  */
 export type ChunkFilter = {
-  /** Needs `document_id` in the payload, which the ingester doesn't store yet: until then, matches nothing. */
+  /** Only chunks of this document: the ingester's document id (a UUID, see `ChunkPayload.document_id`). */
   documentId?: string;
   chunkId?: string;
   sectionTitle?: string;

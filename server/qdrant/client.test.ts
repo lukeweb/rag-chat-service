@@ -67,14 +67,14 @@ describe("QdrantClient.semanticSearch", () => {
       vector: QUERY_VECTOR,
       limit: 3,
       scoreThreshold: 0.75,
-      filter: { documentId: "doc-1", pages: { from: 2, to: 4 } },
+      filter: { documentId: "74f953eb-0a2a-5d09-9ce5-4f0e9c7ca1f3", pages: { from: 2, to: 4 } },
     });
 
     expect(api.query).toHaveBeenCalledWith("documents", {
       query: QUERY_VECTOR,
       filter: {
         must: [
-          { key: "document_id", match: { value: "doc-1" } },
+          { key: "document_id", match: { value: "74f953eb-0a2a-5d09-9ce5-4f0e9c7ca1f3" } },
           { key: "page_end", range: { gte: 2 } },
           { key: "page_start", range: { lte: 4 } },
         ],
@@ -192,10 +192,10 @@ describe("QdrantClient.hybridSearch", () => {
       sparseVectorName: "bm25",
       limit: 5,
       prefetchLimit: 50,
-      filter: { documentId: "doc-1" },
+      filter: { documentId: "74f953eb-0a2a-5d09-9ce5-4f0e9c7ca1f3" },
     });
 
-    const filter = { must: [{ key: "document_id", match: { value: "doc-1" } }] };
+    const filter = { must: [{ key: "document_id", match: { value: "74f953eb-0a2a-5d09-9ce5-4f0e9c7ca1f3" } }] };
     expect(api.query).toHaveBeenCalledWith("documents", {
       prefetch: [
         { query: QUERY_VECTOR, using: "dense", filter, limit: 50 },
