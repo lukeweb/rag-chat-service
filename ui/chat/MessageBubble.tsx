@@ -26,7 +26,7 @@ export function MessageBubble({ message }: MessageBubbleProps) {
       // (and our tests) a name for it.
       <article aria-label="Your message" className="flex justify-end">
         {/* `whitespace-pre-wrap` keeps the line breaks the user typed (Shift+Enter). */}
-        <div className="max-w-[85%] rounded-3xl bg-zinc-100 px-4 py-2.5 whitespace-pre-wrap break-words dark:bg-zinc-800">
+        <div className="max-w-[85%] rounded-3xl bg-zinc-100 px-4 py-2.5 whitespace-pre-wrap wrap-break-word dark:bg-zinc-800">
           {text}
         </div>
       </article>
@@ -38,7 +38,7 @@ export function MessageBubble({ message }: MessageBubbleProps) {
       <AssistantAvatar />
       {/* `min-w-0` lets long words/URLs wrap instead of stretching the layout sideways.
           Assistant answers are markdown, so render them formatted (user text stays plain). */}
-      <div className="min-w-0 flex-1 pt-0.5 leading-7 break-words">
+      <div className="min-w-0 flex-1 pt-0.5 leading-7 wrap-break-word">
         <Markdown text={text} />
       </div>
     </article>
