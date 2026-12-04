@@ -34,17 +34,20 @@ yarn dev        # dev server on http://localhost:3000
 
 Other scripts:
 
-| Command      | What it does                   |
-| ------------ | ------------------------------ |
-| `yarn build` | Production build               |
-| `yarn start` | Serve the production build     |
-| `yarn lint`  | Run ESLint                     |
+| Command           | What it does                                |
+| ----------------- | ------------------------------------------- |
+| `yarn build`      | Production build                            |
+| `yarn start`      | Serve the production build                  |
+| `yarn lint`       | Run ESLint                                  |
+| `yarn test`       | Run the unit tests once (Vitest)            |
+| `yarn test:watch` | Re-run the unit tests on every file change  |
 
 ## Project structure
 
 ```
 app/              App Router: pages, layouts and (planned) API route handlers
-public/           Static assets served as-is
+components/       React UI components (e.g. `components/chat/`)
+lib/              Framework-free logic shared by UI and (later) API
 next.config.ts    Next.js configuration
 tsconfig.json     TypeScript configuration (`@/*` maps to the project root)
 ```

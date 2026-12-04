@@ -1,10 +1,21 @@
+/*
+ * Global styles, loaded once by app/layout.tsx.
+ *
+ * Tailwind CSS v4: one import gives us all utility classes (`flex`, `p-4`, `text-sm`, …).
+ * Components are styled with those classes directly in JSX; this file only holds app-wide settings.
+ */
 @import "tailwindcss";
 
+/* Our two base colors as CSS variables (light mode). */
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
+/*
+ * `@theme` turns variables into Tailwind classes: `bg-background`, `text-foreground`, `font-sans`, `font-mono`.
+ * `inline` means the class uses the variable's live value, so the dark-mode switch below just works.
+ */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -12,6 +23,7 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Dark mode follows the operating system setting. */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -22,5 +34,5 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Font is set with the `font-sans` class on <body> (Geist, see layout.tsx). */
 }
